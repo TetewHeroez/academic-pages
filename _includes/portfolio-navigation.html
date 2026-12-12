@@ -47,7 +47,7 @@
   #language-selector {
     display: inline-flex;
     align-items: center;
-    column-gap: 0.55rem;
+    column-gap: 0.18rem;
     font-size: 0.8em;
     font-weight: 400;
     white-space: nowrap;
@@ -56,7 +56,14 @@
   #language-selector a {
     display: block;
     margin: 0;
-    padding: 0.45rem 0.25rem;
+    padding: 0.45rem 0;
+    min-inline-size: 1.25rem;
+    text-align: center;
+    color: #0969a8;
+  }
+
+  html[data-theme="dark"] #language-selector a {
+    color: #59baf0;
   }
 
   @container (max-width: 15rem) {

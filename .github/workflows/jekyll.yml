@@ -82,7 +82,9 @@ jobs:
             echo "::error::The configured CV is missing or is not a PDF."
             exit 1
           fi
-          install -D -m 0644 -- "$pdf" files/cv.pdf
+          python3 -m venv "$RUNNER_TEMP/cv-tools"
+          "$RUNNER_TEMP/cv-tools/bin/python" -m pip install --disable-pip-version-check --only-binary=:all: pypdf==7.3.1
+          "$RUNNER_TEMP/cv-tools/bin/python" scripts/prepare-cv.py "$pdf" files/cv.pdf
 
       - name: Build with Jekyll
         # Outputs to the './_site' directory by default
