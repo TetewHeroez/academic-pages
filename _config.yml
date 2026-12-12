@@ -25,8 +25,8 @@ author:
   # Biographic information
   avatar           : "profile.jpg"
   avatar_crop:
-    zoom: 2.4             # 1 = no extra zoom
-    position: "12% 36%"   # Horizontal, then vertical. Lower values focus left/up.
+    zoom: 1.5             # 1 = no extra zoom
+    position: "10% 50%"   # Horizontal, then vertical. Lower values focus left/up.
   name             : *name
   pronouns         : # example: "she/her"  
   bio              : "Master's student in mathematics"

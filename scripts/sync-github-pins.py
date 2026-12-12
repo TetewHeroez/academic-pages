@@ -12,6 +12,7 @@ PROFILE_URL = "https://github.com/TetewHeroez"
 OUTPUT = Path(__file__).resolve().parents[1] / "_data" / "github_pins.json"
 REPOSITORY_PATH = re.compile(r"/([A-Za-z0-9-]+)/([A-Za-z0-9_.-]+)")
 PIN_TARGETS = {"PINNED_REPO", "PINNED_GIST"}
+POPULAR_HEADINGS = {"Popular repositories", "Popular repositories Loading"}
 
 
 class ProfilePins(HTMLParser):
@@ -41,11 +42,13 @@ class ProfilePins(HTMLParser):
             self.section_depth += 1
         if tag == "h2" and not self.heading:
             self.in_heading = True
-        if tag == "ol" and "js-pinned-items-reorder-list" in classes:
+        if tag == "ol" and ("js-pinned-items-reorder-list" in classes or clean_text(self.heading) in POPULAR_HEADINGS):
             self.in_list = True
-        if tag == "li" and self.in_list and "pinned-item-list-item" in classes:
+        if tag == "li" and self.in_list and clean_text(self.heading) not in POPULAR_HEADINGS:
             if self.card is not None:
                 raise ValueError("Unclosed pin card")
+            if "pinned-item-list-item" not in classes:
+                raise ValueError("Unrecognized card in the Pinned list")
             self.card = {"kind": None, "href": None, "description": [], "language": [], "is_fork": False}
         if self.card is None:
             return
@@ -91,7 +94,7 @@ class ProfilePins(HTMLParser):
         heading = clean_text(self.heading)
         if not self.section_closed or not self.list_closed or self.card is not None:
             raise ValueError("GitHub profile is missing a complete repository list")
-        if heading in {"Popular repositories", "Popular repositories Loading"}:
+        if heading in POPULAR_HEADINGS:
             return []
         if heading not in {"Pinned", "Pinned Loading"} or not self.cards:
             raise ValueError("GitHub profile is missing a recognizable Pinned list")
