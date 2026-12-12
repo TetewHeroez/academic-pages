@@ -6,6 +6,10 @@ on:
   push:
     branches: ["master"]
 
+  # Refresh pinned GitHub repositories daily.
+  schedule:
+    - cron: '23 0 * * *'
+
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
@@ -25,6 +29,10 @@ jobs:
   # Build job
   build:
     runs-on: ubuntu-24.04
+    env:
+      CV_CONFIGURED: ${{ secrets.CV_REPOSITORY != '' && secrets.CV_PDF_PATH != '' && secrets.CV_DEPLOY_KEY != '' }}
+      CV_SECRETS_PRESENT: ${{ secrets.CV_REPOSITORY != '' || secrets.CV_PDF_PATH != '' || secrets.CV_DEPLOY_KEY != '' }}
+
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
@@ -46,6 +54,36 @@ jobs:
       - name: Configure GitHub Pages
         id: pages
         uses: actions/configure-pages@v6.0.0
+      - name: Sync pinned GitHub projects
+        run: python3 scripts/sync-github-pins.py
+      - name: Check CV configuration
+        if: env.CV_SECRETS_PRESENT == 'true' && env.CV_CONFIGURED != 'true'
+        run: |
+          echo "::error::Set CV_REPOSITORY, CV_PDF_PATH, and CV_DEPLOY_KEY together."
+          exit 1
+      - name: Check out the approved CV PDF
+        if: env.CV_CONFIGURED == 'true'
+        uses: actions/checkout@v7.0.1
+        with:
+          repository: ${{ secrets.CV_REPOSITORY }}
+          ref: main
+          ssh-key: ${{ secrets.CV_DEPLOY_KEY }}
+          sparse-checkout: /${{ secrets.CV_PDF_PATH }}
+          sparse-checkout-cone-mode: false
+          path: .cv-source
+          persist-credentials: false
+      - name: Include the approved CV PDF
+        if: env.CV_CONFIGURED == 'true'
+        env:
+          CV_PDF_PATH: ${{ secrets.CV_PDF_PATH }}
+        run: |
+          pdf=".cv-source/$CV_PDF_PATH"
+          if [[ ! -f "$pdf" || -L "$pdf" || "$(head -c 5 -- "$pdf")" != "%PDF-" ]]; then
+            echo "::error::The configured CV is missing or is not a PDF."
+            exit 1
+          fi
+          install -D -m 0644 -- "$pdf" files/cv.pdf
+
       - name: Build with Jekyll
         # Outputs to the './_site' directory by default
         run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"

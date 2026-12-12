@@ -5,6 +5,7 @@ lang: "en"
 permalink: "/en/portfolio/asisten-things/"
 link: "https://github.com/TetewHeroez/Asisten-things"
 layout: archive
+github_pin: true
 ---
 
 {% include portfolio-navigation.html %}

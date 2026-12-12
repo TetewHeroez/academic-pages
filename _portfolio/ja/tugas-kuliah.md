@@ -5,6 +5,7 @@ lang: "ja"
 permalink: "/ja/portfolio/tugas-kuliah/"
 link: "https://github.com/TetewHeroez/Tugas-Kuliah"
 layout: archive
+github_pin: true
 ---
 
 {% include portfolio-navigation.html %}

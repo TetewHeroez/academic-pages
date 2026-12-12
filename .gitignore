@@ -24,3 +24,7 @@ package-lock.json
 
 # Ignore the main.min.js since it should be built as part of jekyll-build.yml
 assets/js/main.min.js
+
+# PDF supplied by the Pages workflow
+/files/cv.pdf
+/.cv-source/
