@@ -3,6 +3,19 @@
 # English (default)
 # -----------------
 en: &DEFAULT_EN
+  language_switcher_label: "Language"
+  entry_details_label: "Project details"
+  og_locale                  : "en_US"
+  home_label                 : "About"
+  teaching_label             : "Teaching"
+  portfolio_label            : "Portfolio"
+  cv_label                   : "CV"
+  cv_viewer_label            : "CV PDF viewer"
+  open_pdf_label             : "Open CV (PDF)"
+  cv_unavailable             : "The CV PDF is not available yet."
+  updated_label              : "Site last updated"
+  menu_label                 : "Menu"
+  color_theme_label          : "Toggle color theme"
   page                       : "Page"
   pagination_previous        : "Previous"
   pagination_next            : "Next"
@@ -48,6 +61,60 @@ en-GB:
   <<: *DEFAULT_EN
 en-AU:
   <<: *DEFAULT_EN
+
+# Indonesian
+id:
+  language_switcher_label: "Bahasa"
+  entry_details_label: "Detail proyek"
+  og_locale: "id_ID"
+  home_label: "Profil"
+  teaching_label: "Pengajaran"
+  portfolio_label: "Portofolio"
+  cv_label: "CV"
+  cv_viewer_label: "Penampil PDF CV"
+  open_pdf_label: "Buka CV (PDF)"
+  cv_unavailable: "PDF CV belum tersedia."
+  author_bio: "Mahasiswa S2 Matematika"
+  author_links_label: "Tautan profil"
+  follow_label: "Ikuti"
+  website_label: "Situs web"
+  email_label: "Email"
+  powered_by: "Dibangun dengan"
+  upstream_label: "turunan dari"
+  updated_label: "Pembaruan terakhir"
+  site_map: "Peta situs"
+  menu_label: "Menu"
+  color_theme_label: "Ganti tema warna"
+  date_label: "Terbit"
+  ext_link_label: "Buka tautan"
+  share_on_label: "Bagikan di"
+
+# Japanese
+ja:
+  language_switcher_label: "言語"
+  entry_details_label: "プロジェクト詳細"
+  og_locale: "ja_JP"
+  home_label: "プロフィール"
+  teaching_label: "教育活動"
+  portfolio_label: "ポートフォリオ"
+  cv_label: "履歴書"
+  cv_viewer_label: "履歴書のPDFビューア"
+  open_pdf_label: "履歴書（PDF）を開く"
+  cv_unavailable: "履歴書のPDFは準備中です。"
+  author_bio: "数学専攻の修士課程学生"
+  author_links_label: "プロフィールのリンク"
+  follow_label: "フォロー"
+  website_label: "ウェブサイト"
+  email_label: "メール"
+  powered_by: "使用ツール"
+  upstream_label: "ベーステーマ"
+  updated_label: "最終更新日"
+  site_map: "サイトマップ"
+  menu_label: "メニュー"
+  color_theme_label: "配色を切り替える"
+  date_label: "公開日"
+  ext_link_label: "リンクを開く"
+  share_on_label: "共有"
 
 # Spanish
 # --------------

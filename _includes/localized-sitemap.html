@@ -1,0 +1,15 @@
+{% assign labels = site.data.ui-text[page.lang] %}
+{% assign cv_file = site.static_files | where: "path", site.cv_pdf | first %}
+{% assign prefix = page.lang | prepend: "/" %}
+<ul>
+  <li><a href="{{ prefix | append: '/' | relative_url }}">{{ labels.home_label }}</a></li>
+  <li><a href="{{ prefix | append: '/teaching/' | relative_url }}">{{ labels.teaching_label }}</a></li>
+  <li><a href="{{ prefix | append: '/portfolio/' | relative_url }}">{{ labels.portfolio_label }}</a></li>
+  {% if cv_file %}
+    <li><a href="{{ prefix | append: '/cv/' | relative_url }}">{{ labels.cv_label }}</a></li>
+  {% endif %}
+</ul>
+<h2>{{ labels.teaching_label }}</h2>
+{% include collection-list.html collection="teaching" %}
+<h2>{{ labels.portfolio_label }}</h2>
+{% include collection-list.html collection="portfolio" %}

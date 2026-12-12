@@ -1,0 +1,25 @@
+{% assign labels = site.data.ui-text[page.lang] %}
+{% assign entries = site[include.collection] | where: "lang", page.lang %}
+{% if include.collection == "teaching" %}
+  {% assign entries = entries | reverse %}
+{% endif %}
+{% for entry in entries %}
+  <div class="list__item">
+    <article class="archive__item" itemscope itemtype="http://schema.org/CreativeWork">
+      <h2 class="archive__item-title" itemprop="headline">
+        {% if entry.link %}
+          <a href="{{ entry.link }}">{{ entry.title }}</a>
+          <a href="{{ entry.url | relative_url }}" rel="permalink" aria-label="{{ labels.entry_details_label | escape }}"><i class="fa fa-link" aria-hidden="true"></i></a>
+        {% else %}
+          <a href="{{ entry.url | relative_url }}" rel="permalink">{{ entry.title }}</a>
+        {% endif %}
+      </h2>
+      {% if entry.period %}
+        <p>{{ entry.type }}, <i>{{ entry.venue }}</i>, {{ entry.period }}</p>
+      {% endif %}
+      {% if entry.excerpt %}
+        <div class="archive__item-excerpt" itemprop="description">{{ entry.excerpt | markdownify }}</div>
+      {% endif %}
+    </article>
+  </div>
+{% endfor %}
