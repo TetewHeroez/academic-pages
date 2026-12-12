@@ -1,0 +1,121 @@
+{% assign language = page.lang | default: "en" %}
+{% assign labels = site.data.ui-text[language] %}
+{% assign language_prefix = language | prepend: "/" %}
+{% assign translation_path = "/" %}
+{% assign language_home = language_prefix | append: "/" %}
+{% if page.url contains language_home %}
+  {% assign translation_path = page.url | remove_first: language_prefix %}
+{% endif %}
+{% assign cv_file = site.static_files | where: "path", site.cv_pdf | first %}
+
+<div markdown="0">
+  <span id="language-selector" role="group" aria-label="{{ labels.language_switcher_label | escape }}" style="display: inline-block; white-space: nowrap; margin: 0 1rem;">
+    {%- for option in site.data.languages -%}
+      {%- assign translation_url = translation_path | prepend: option.code | prepend: "/" | relative_url -%}
+      {%- unless forloop.first %} <span aria-hidden="true">/</span> {% endunless -%}
+      <a href="{{ translation_url }}" hreflang="{{ option.code }}" aria-label="{{ option.name | escape }}" style="display: inline; margin: 0; padding: 0;"{% if option.code == language %} aria-current="true"{% endif %}>{% if option.code == language %}<strong>{{ option.label }}</strong>{% else %}{{ option.label }}{% endif %}</a>
+    {%- endfor -%}
+  </span>
+</div>
+
+<script>
+(() => {
+  const group = document.getElementById("language-selector");
+  const languages = Array.from(group.querySelectorAll("a[hreflang]"));
+  const language = {{ language | jsonify }};
+  const labels = {{ labels | jsonify }};
+  const siteRoot = new URL({{ "/" | relative_url | jsonify }}, window.location.href);
+  const preferenceKey = siteRoot.pathname + "preferred-language";
+  document.documentElement.lang = language;
+
+  if ({% if page.url == "/" %}true{% else %}false{% endif %}) {
+    let savedLanguage;
+    try {
+      savedLanguage = localStorage.getItem(preferenceKey);
+    } catch {
+      /* Browser preferences remain available when storage is disabled. */
+    }
+    const preferred = [savedLanguage, ...(navigator.languages || []), navigator.language];
+    const matched = preferred.filter(Boolean)
+      .map(value => value.toLowerCase().split("-")[0])
+      .find(code => languages.some(link => link.hreflang === code));
+    const destination = new URL((matched || "en") + "/", siteRoot);
+    destination.search = location.search;
+    destination.hash = location.hash;
+    location.replace(destination.href);
+  }
+
+  group.addEventListener("click", event => {
+    const link = event.target.closest("a[hreflang]");
+    if (link) {
+      try {
+        localStorage.setItem(preferenceKey, link.hreflang);
+      } catch {
+        /* The language link still works when storage is disabled. */
+      }
+    }
+  });
+
+  const nav = document.getElementById("site-nav");
+  const themeToggle = document.getElementById("theme-toggle");
+  if (nav && themeToggle) {
+    nav.querySelector(".greedy-nav__toggle")?.setAttribute("aria-label", labels.menu_label);
+    themeToggle.querySelector("button")?.setAttribute("aria-label", labels.color_theme_label);
+    const sectionLabels = {
+      "teaching/": labels.teaching_label,
+      "portfolio/": labels.portfolio_label,
+    };
+    for (const link of nav.querySelectorAll("a[href]")) {
+      const currentUrl = new URL(link.href);
+      if (currentUrl.origin !== siteRoot.origin || !currentUrl.pathname.startsWith(siteRoot.pathname)) continue;
+      const path = currentUrl.pathname.slice(siteRoot.pathname.length);
+      const section = path.replace(/^en\//, "");
+      if (Object.hasOwn(sectionLabels, section)) {
+        link.href = new URL(language + "/" + section, siteRoot);
+        link.textContent = sectionLabels[section];
+        link.parentElement.classList.toggle("selected", location.pathname.startsWith(link.pathname));
+      } else if (path === "") {
+        const home = new URL(language + "/", siteRoot);
+        link.href = home;
+        link.parentElement.classList.toggle("selected", location.pathname === home.pathname || location.pathname === siteRoot.pathname);
+      }
+    }
+
+    {% if cv_file %}
+      const cvLink = document.createElement("a");
+      cvLink.textContent = labels.cv_label;
+      cvLink.href = new URL(language + "/cv/", siteRoot);
+      const cvItem = document.createElement("li");
+      cvItem.className = "masthead__menu-item";
+      cvItem.classList.toggle("selected", location.pathname === cvLink.pathname);
+      cvItem.append(cvLink);
+      themeToggle.before(cvItem);
+    {% endif %}
+
+    const item = document.createElement("li");
+    item.className = "masthead__menu-item";
+    const previousContainer = group.parentElement;
+    item.append(group);
+    themeToggle.before(item);
+    previousContainer.remove();
+  }
+
+  const bio = document.querySelector(".author__bio");
+  if (bio && labels.author_bio) bio.textContent = labels.author_bio;
+  const profileToggle = document.querySelector(".author__urls-wrapper button");
+  if (profileToggle && labels.author_links_label) profileToggle.textContent = labels.author_links_label;
+  {% if site.author.avatar == "profile.png" %}
+    document.querySelector(".sidebar div.author__avatar")?.remove();
+  {% endif %}
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const shareTitle = document.querySelector(".page__share-title");
+    if (shareTitle && labels.share_on_label) shareTitle.textContent = labels.share_on_label;
+    const link = document.querySelector('.page__footer-copyright a[href="/sitemap/"]');
+    if (link) {
+      link.href = new URL(language + "/sitemap/", siteRoot);
+      link.textContent = labels.site_map;
+    }
+  });
+})();
+</script>
