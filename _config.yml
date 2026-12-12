@@ -31,7 +31,8 @@ author:
   pronouns         : # example: "she/her"  
   bio              : "Master's student in mathematics"
   location         : "Surabaya, Indonesia"
-  employer         : "ITS"
+  employer         : "Institut Teknologi Sepuluh Nopember"
+  employer_url     : "https://its.ac.id/"
   uri              : # URL
   email            : "5002221132@student.its.ac.id"
 
