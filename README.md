@@ -1,21 +1,21 @@
-# Portofolio Akademik Teosofi Hidayah Agung
+# Teosofi Hidayah Agung | Academic Portfolio
 
-Saya mahasiswa S2 Matematika di Institut Teknologi Sepuluh Nopember dengan minat akademik di bidang analisis dan aljabar.
+I am a master's student in mathematics at Institut Teknologi Sepuluh Nopember. My academic interests are analysis and algebra.
 
-[Buka situs](https://tetewheroez.github.io/academic-pages/) · [ORCID](https://orcid.org/0009-0000-6049-5496)
+[Visit the site](https://tetewheroez.github.io/academic-pages/) · [ORCID](https://orcid.org/0009-0000-6049-5496)
 
-## Isi situs
+## Explore the site
 
-- Riwayat pendidikan, beasiswa, dan pencapaian. [Profil](https://tetewheroez.github.io/academic-pages/id/)
-- Pengalaman sebagai asisten Kalkulus serta Algoritma dan Pemrograman. [Pengajaran](https://tetewheroez.github.io/academic-pages/id/teaching/)
-- Proyek dari repositori yang saya pin di GitHub. [Portofolio](https://tetewheroez.github.io/academic-pages/id/portfolio/)
-- CV yang dapat dibaca langsung di penampil PDF. [CV](https://tetewheroez.github.io/academic-pages/id/cv/)
+- Education, scholarships, and awards. [Profile](https://tetewheroez.github.io/academic-pages/en/)
+- Teaching assistantships in Calculus and Algorithms and Computer Programming. [Teaching](https://tetewheroez.github.io/academic-pages/en/teaching/)
+- Projects from my pinned GitHub repositories. [Portfolio](https://tetewheroez.github.io/academic-pages/en/portfolio/)
+- My curriculum vitae in an embedded PDF viewer. [CV](https://tetewheroez.github.io/academic-pages/en/cv/)
 
-Situs tersedia dalam bahasa Indonesia, Inggris, dan Jepang. Pengunjung dapat mengganti bahasa lewat **EN / ID / JP** di header.
+The site is available in English, Indonesian, and Japanese. Use **EN / ID / JP** in the header to switch languages.
 
-## Menjalankan secara lokal
+## Run locally
 
-Siapkan Ruby dengan Bundler serta Node.js dengan npm. Jalankan perintah berikut dari folder repo.
+Install Ruby with Bundler and Node.js with npm. Run these commands from the repository root.
 
 ```sh
 bundle install
@@ -24,16 +24,16 @@ npm run build:js
 bundle exec jekyll serve --host localhost --port 4000
 ```
 
-Buka [preview lokal](http://localhost:4000/academic-pages/). Jalankan ulang Jekyll setelah mengubah `_config.yml`. Menu CV pada preview muncul saat salinan PDF tersedia di `files/cv.pdf`.
+Open the [local preview](http://localhost:4000/academic-pages/). Restart Jekyll after editing `_config.yml`. The CV menu appears in the preview when a PDF is available at `files/cv.pdf`.
 
-## Mengelola isi situs
+## Update the content
 
-- Identitas, foto profil, dan tautan di sidebar diatur di [`_config.yml`](_config.yml).
-- Halaman dalam tiga bahasa ada di [`_pages/`](_pages/). Teks profil bahasa Inggris ada di [`_includes/home-en.md`](_includes/home-en.md).
-- Entri pengajaran dan detail proyek ada di [`_teaching/`](_teaching/) dan [`_portfolio/`](_portfolio/).
+- Site identity, profile photo, and sidebar links are configured in [`_config.yml`](_config.yml).
+- Pages for all three languages are in [`_pages/`](_pages/). The English profile text is in [`_includes/home-en.md`](_includes/home-en.md).
+- Teaching entries and project details are in [`_teaching/`](_teaching/) and [`_portfolio/`](_portfolio/).
 
-## Publikasi
+## Deployment
 
-Situs dibangun dengan Jekyll dan dipublikasikan ke GitHub Pages saat ada push ke `master`, melalui jadwal harian, atau saat workflow dijalankan manual. Saat build, GitHub Actions menyinkronkan daftar proyek yang di-pin beserta deskripsinya dan mengambil PDF CV melalui Actions Secrets. [Workflow publikasi](.github/workflows/jekyll.yml)
+GitHub Actions builds the Jekyll site and deploys it to GitHub Pages when changes are pushed to `master`, on a daily schedule, or when triggered manually. Each build refreshes the pinned projects and their descriptions and retrieves the CV PDF using credentials stored in Actions Secrets. [Deployment workflow](.github/workflows/jekyll.yml)
 
-Situs ini menggunakan tema [Academic Pages](https://academicpages.github.io/). Lisensi template tercantum di [LICENSE](LICENSE).
+The site uses the [Academic Pages theme](https://academicpages.github.io/). The template license is available in [LICENSE](LICENSE).
