@@ -2,6 +2,25 @@
 {% assign entries = site[include.collection] | where: "lang", page.lang %}
 {% if include.collection == "teaching" %}
   {% assign entries = entries | reverse %}
+{% elsif include.collection == "portfolio" %}
+  {% assign pinned_details = entries | where: "github_pin", true %}
+  {% for pin in site.data.github_pins %}
+    {% assign details = pinned_details | where: "link", pin.url | first %}
+    <div class="list__item">
+      <article class="archive__item" itemscope itemtype="http://schema.org/CreativeWork">
+        <h2 class="archive__item-title" itemprop="headline">
+          <a href="{{ pin.url | escape }}">{{ pin.name | escape }}</a>
+          {% if details %}
+            <a href="{{ details.url | relative_url }}" rel="permalink" aria-label="{{ labels.entry_details_label | escape }}"><i class="fa fa-link" aria-hidden="true"></i></a>
+          {% endif %}
+        </h2>
+        {% if pin.description and pin.description != "" %}
+          <p class="archive__item-excerpt" itemprop="description">{{ pin.description | escape }}</p>
+        {% endif %}
+      </article>
+    </div>
+  {% endfor %}
+  {% assign entries = entries | where_exp: "entry", "entry.github_pin != true" %}
 {% endif %}
 {% for entry in entries %}
   <div class="list__item">

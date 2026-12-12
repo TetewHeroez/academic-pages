@@ -23,7 +23,10 @@ cv_pdf                   : "/files/cv.pdf"
 #               Additional customization can be done by editing /_includes/author-profile.html
 author:
   # Biographic information
-  avatar           : "profile.png"
+  avatar           : "profile.jpg"
+  avatar_crop:
+    zoom: 1.5             # 1 = no extra zoom
+    position: "10% 50%"   # Horizontal, then vertical. Lower values focus left/up.
   name             : *name
   pronouns         : # example: "she/her"  
   bio              : "Master's student in mathematics"
@@ -166,6 +169,7 @@ include:
   - _pages
   - files
 exclude:
+  - .cv-source
   - AGENTS.md
   - docker-compose.yaml
   - images/editing-talk.png
