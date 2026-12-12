@@ -1,0 +1,9 @@
+{% assign labels = site.data.ui-text[page.lang] %}
+{% assign cv_file = site.static_files | where: 'path', site.cv_pdf | first %}
+{% if cv_file %}
+  {% assign cv_url = cv_file.path | relative_url %}
+  <p><a href="{{ cv_url }}">{{ labels.open_pdf_label }}</a></p>
+  <object data="{{ cv_url }}" type="application/pdf" width="100%" height="780" aria-label="{{ labels.cv_viewer_label }}"></object>
+{% else %}
+  <p>{{ labels.cv_unavailable }}</p>
+{% endif %}
