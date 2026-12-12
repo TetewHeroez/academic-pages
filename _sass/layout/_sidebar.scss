@@ -337,6 +337,16 @@
     white-space: nowrap;
   }
 
+  a.author__affiliation {
+    display: flex;
+    align-items: baseline;
+    white-space: normal;
+
+    i {
+      flex-shrink: 0;
+    }
+  }
+
   a {
     display: block;
     margin-bottom: 5px;
