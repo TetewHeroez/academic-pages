@@ -1,0 +1,50 @@
+[
+  {
+    "full_name": "TetewHeroez/Asisten-things",
+    "name": "Asisten-things",
+    "url": "https://github.com/TetewHeroez/Asisten-things",
+    "description": "Academic materials, tutorial problem sets, and guidelines for Calculus and Programming Algorithm teaching assistantships at ITS.",
+    "is_fork": false,
+    "language": "TeX"
+  },
+  {
+    "full_name": "TetewHeroez/Tugas-Kuliah",
+    "name": "Tugas-Kuliah",
+    "url": "https://github.com/TetewHeroez/Tugas-Kuliah",
+    "description": "Comprehensive archive of undergraduate mathematics coursework, lecture assignments, and thesis references at ITS.",
+    "is_fork": false,
+    "language": "TeX"
+  },
+  {
+    "full_name": "TetewHeroez/Olympiad",
+    "name": "Olympiad",
+    "url": "https://github.com/TetewHeroez/Olympiad",
+    "description": "Curated archive of mathematics olympiad resources: problem sets, detailed solutions, training handouts, and reference books (OSN, ONMIPA, KNMIPA).",
+    "is_fork": false,
+    "language": "TeX"
+  },
+  {
+    "full_name": "TetewHeroez/Template-Math-Depart",
+    "name": "Template-Math-Depart",
+    "url": "https://github.com/TetewHeroez/Template-Math-Depart",
+    "description": "Standard LaTeX templates collection for undergraduate thesis, internships, master's proposals, POMITS, and academic forms at the Department of Mathematics, ITS.",
+    "is_fork": false,
+    "language": "TeX"
+  },
+  {
+    "full_name": "KlinikAA/ONMIPA",
+    "name": "ONMIPA",
+    "url": "https://github.com/KlinikAA/ONMIPA",
+    "description": "Archive of ONMIPA / KNMIPA (National University Mathematics Olympiad) problem sets, solutions, and IMC selection materials.",
+    "is_fork": false,
+    "language": "TeX"
+  },
+  {
+    "full_name": "TetewHeroez/Slide-Kalkulus",
+    "name": "Slide-Kalkulus",
+    "url": "https://github.com/TetewHeroez/Slide-Kalkulus",
+    "description": "Interactive and animated lecture presentation slides for Calculus courses built with Manim and Manim-Slides, exportable to HTML.",
+    "is_fork": true,
+    "language": "HTML"
+  }
+]

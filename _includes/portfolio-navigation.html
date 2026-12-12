@@ -8,12 +8,75 @@
 {% endif %}
 {% assign cv_file = site.static_files | where: "path", site.cv_pdf | first %}
 
+<style>
+  .portfolio-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.15rem 1rem;
+  }
+
+  .portfolio-header > #site-nav {
+    flex: 1 1 16rem;
+    min-width: 0;
+  }
+
+  @supports (container-type: inline-size) {
+    .portfolio-header > #site-nav {
+      flex-basis: 11.5rem;
+      container-type: inline-size;
+    }
+  }
+
+  .portfolio-header-controls {
+    flex: 0 0 auto;
+    min-width: 0;
+    margin-inline-start: auto;
+  }
+
+  .portfolio-header-controls .visible-links {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+  }
+
+  .portfolio-header-controls #theme-toggle > button {
+    margin-inline: 0;
+  }
+
+  #language-selector {
+    display: inline-flex;
+    align-items: center;
+    column-gap: 0.55rem;
+    font-size: 0.8em;
+    font-weight: 400;
+    white-space: nowrap;
+  }
+
+  #language-selector a {
+    display: block;
+    margin: 0;
+    padding: 0.45rem 0.25rem;
+  }
+
+  @container (max-width: 15rem) {
+    #site-nav .masthead__menu-item--lg {
+      padding-inline-end: 0.25rem;
+    }
+
+    #site-nav .masthead__menu-item--lg > a {
+      max-inline-size: calc(100cqi - 3.5rem);
+    }
+  }
+
+</style>
+
 <div markdown="0">
-  <span id="language-selector" role="group" aria-label="{{ labels.language_switcher_label | escape }}" style="display: inline-block; white-space: nowrap; margin: 0 1rem;">
+  <span id="language-selector" role="group" aria-label="{{ labels.language_switcher_label | escape }}">
     {%- for option in site.data.languages -%}
       {%- assign translation_url = translation_path | prepend: option.code | prepend: "/" | relative_url -%}
       {%- unless forloop.first %} <span aria-hidden="true">/</span> {% endunless -%}
-      <a href="{{ translation_url }}" hreflang="{{ option.code }}" aria-label="{{ option.name | escape }}" style="display: inline; margin: 0; padding: 0;"{% if option.code == language %} aria-current="true"{% endif %}>{% if option.code == language %}<strong>{{ option.label }}</strong>{% else %}{{ option.label }}{% endif %}</a>
+      <a href="{{ translation_url }}" hreflang="{{ option.code }}" aria-label="{{ option.name | escape }}"{% if option.code == language %} aria-current="true"{% endif %}>{% if option.code == language %}<strong>{{ option.label }}</strong>{% else %}{{ option.label }}{% endif %}</a>
     {%- endfor -%}
   </span>
 </div>
@@ -96,7 +159,15 @@
     item.className = "masthead__menu-item";
     const previousContainer = group.parentElement;
     item.append(group);
-    themeToggle.before(item);
+
+    const controls = document.createElement("div");
+    controls.className = "greedy-nav portfolio-header-controls";
+    const controlsList = document.createElement("ul");
+    controlsList.className = "visible-links";
+    controlsList.append(item, themeToggle);
+    controls.append(controlsList);
+    nav.parentElement.classList.add("portfolio-header");
+    nav.after(controls);
     previousContainer.remove();
   }
 

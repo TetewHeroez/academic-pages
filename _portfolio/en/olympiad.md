@@ -5,6 +5,7 @@ lang: "en"
 permalink: "/en/portfolio/olympiad/"
 link: "https://github.com/TetewHeroez/Olympiad"
 layout: archive
+github_pin: true
 ---
 
 {% include portfolio-navigation.html %}
